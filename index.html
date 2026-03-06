@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Management Web Application</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-container">
+        <h1><i class="fas fa-check-double"></i> Task Manager</h1>
+        <button
+          id="theme-toggle"
+          class="btn-icon"
+          aria-label="Toggle Dark Mode"
+        >
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="task-top-bar">
+        <button id="open-modal-btn" class="btn-primary action-add-btn">
+          <i class="fas fa-plus"></i> Add New Task
+        </button>
+
+        <div class="task-controls">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              id="search-task"
+              placeholder="Search tasks by title..."
+            />
+          </div>
+          <div class="filter-box">
+            <select id="filter-task">
+              <option value="all">All Tasks</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="task-list-section">
+        <ul id="task-list" class="task-list"></ul>
+      </section>
+    </main>
+
+    <div id="task-modal" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modal-title">Add New Task</h2>
+          <button
+            class="close-btn"
+            id="close-modal-btn"
+            aria-label="Close modal"
+          >
+            &times;
+          </button>
+        </div>
+
+        <form id="task-form">
+          <input type="hidden" id="task-id" />
+
+          <div class="form-group">
+            <label for="task-title">Title *</label>
+            <input
+              type="text"
+              id="task-title"
+              placeholder="e.g., Complete project report"
+              required
+            />
+            <small class="error-msg" id="title-error"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="task-desc">Description</label>
+            <textarea
+              id="task-desc"
+              rows="3"
+              placeholder="Add task details..."
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="task-date">Due Date *</label>
+              <input type="date" id="task-date" required />
+              <small class="error-msg" id="date-error"></small>
+            </div>
+            <div class="form-group">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submit-btn">
+            <i class="fas fa-plus"></i> Save Task
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Task Management App. Built with ❤️</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
